@@ -1,0 +1,1159 @@
+{
+	"info": {
+		"_postman_id": "5b6aef26-7e65-49f2-8ca1-fb93310dad23",
+		"name": "CentralAlertSystem",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34310546",
+		"_collection_link": "https://app-dev-9609.postman.co/workspace/My-Workspace~bae7139f-61b3-43a2-8ac2-dcab9aa512db/collection/34310546-5b6aef26-7e65-49f2-8ca1-fb93310dad23?action=share&source=collection_link&creator=34310546"
+	},
+	"item": [
+		{
+			"name": "payments",
+			"item": [
+				{
+					"name": "checkout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_JWT_TOKEN"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amount\": 999,\n  \"currency\": \"inr\",\n  \"description\": \"Test Payment\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/payments/checkout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"payments",
+								"checkout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "subscribe",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_JWT_TOKEN"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"priceId\": \"price_123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/payments/subscribe",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"payments",
+								"subscribe"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Subscription",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_JWT_TOKEN"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/payments/subscription/sub_12345",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"payments",
+								"subscription",
+								"sub_12345"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzIxODczMzcsImV4cCI6MTc3MjE4ODIzNywiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.8Kc1TwWEH7RyxrJi9L7qvQW0y5SEzZ2A0dzKRrMRDGw"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/customer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"customer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "payment-subscribe",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzIxODczMzcsImV4cCI6MTc3MjE4ODIzNywiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.8Kc1TwWEH7RyxrJi9L7qvQW0y5SEzZ2A0dzKRrMRDGw"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"priceId\": \"price_1T5O71CRxVPjaDuGtJFcSxvC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/subscribe",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"subscribe"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzIxODczMzcsImV4cCI6MTc3MjE4ODIzNywiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.8Kc1TwWEH7RyxrJi9L7qvQW0y5SEzZ2A0dzKRrMRDGw"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Central Alert Pro\",\n  \"description\": \"Pro subscription plan\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/product",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "price",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzIxODczMzcsImV4cCI6MTc3MjE4ODIzNywiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.8Kc1TwWEH7RyxrJi9L7qvQW0y5SEzZ2A0dzKRrMRDGw"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"prod_U3V5ArHfjO5c0d\",\n  \"amount\": 10,\n  \"currency\": \"usd\",\n  \"interval\": \"month\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/price",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"price"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Products",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Prices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/prices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"prices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prices For Specific Product",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/payment/products/prod_xxxxxx/prices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"products",
+								"prod_xxxxxx",
+								"prices"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Caregiver",
+			"item": [
+				{
+					"name": "Create Caregiver",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NDY2NzQsImV4cCI6MTc3MjQ0NzU3NCwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.5mfVRz2EYxyfWrw2U-dWrYbQrq9q2_AKXd1Q3oVows0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John1 Doe\",\n    \"email\": \"john1@example.com\",\n    \"phone\": \"+919876543212\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/caregivers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"caregivers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Caregivers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NDU3MzEsImV4cCI6MTc3MjQ0NjYzMSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.gQ1To8WNlCJfjKxiAGNSJly7fzBD9GNOYQ8eS9L7svk"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/caregivers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"caregivers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Caregiver",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NDU3MzEsImV4cCI6MTc3MjQ0NjYzMSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.gQ1To8WNlCJfjKxiAGNSJly7fzBD9GNOYQ8eS9L7svk"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/caregivers/CARE_GIVER_ID",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"caregivers",
+								"CARE_GIVER_ID"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Caregiver",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NDU3MzEsImV4cCI6MTc3MjQ0NjYzMSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.gQ1To8WNlCJfjKxiAGNSJly7fzBD9GNOYQ8eS9L7svk"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Updated\",\n    \"phone\": \"+919999999999\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/caregivers/CARE_GIVER_ID",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"caregivers",
+								"CARE_GIVER_ID"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Caregiver",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NDU3MzEsImV4cCI6MTc3MjQ0NjYzMSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.gQ1To8WNlCJfjKxiAGNSJly7fzBD9GNOYQ8eS9L7svk"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/caregivers/CARE_GIVER_ID",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"caregivers",
+								"CARE_GIVER_ID"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Subscription Plan",
+			"item": [
+				{
+					"name": "Create Subscription Plan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI1MjMyODYsImV4cCI6MTc3MjUyNjg4NiwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.bFYKmwzdcfKJHSICk5LCUoxXoyacAyduegzs9AdBZCA"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Premium Monthly\",\n  \"code\": \"PREMIUM_MONTHLY\",\n  \"price\": 9.99,\n  \"currency\": \"USD\",\n  \"interval\": \"month\",\n  \"duration_days\": 30,\n  \"features\": {\n    \"alerts_limit\": 100,\n    \"priority_support\": true\n  },\n  \"providers\": [\n    {\n      \"provider\": \"stripe\",\n      \"external_id\": \"price_1T5O71CRxVPjaDuGtJFcSxvC\",\n      \"external_product_id\": \"prod_U3V5ArHfjO5c0d\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscription-plans",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscription-plans"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Subscription Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NTA3NzEsImV4cCI6MTc3MjQ1MTY3MSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.qVvpQjQ8KCtKkuG4xJ3utjgB2zDHnprKEo7JdlExpAI"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscription-plans",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscription-plans"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Plan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NTA3NzEsImV4cCI6MTc3MjQ1MTY3MSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.qVvpQjQ8KCtKkuG4xJ3utjgB2zDHnprKEo7JdlExpAI"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscription-plans/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscription-plans",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NTA3NzEsImV4cCI6MTc3MjQ1MTY3MSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.qVvpQjQ8KCtKkuG4xJ3utjgB2zDHnprKEo7JdlExpAI"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"price\": 12.99,\n    \"duration_days\": 30,\n    \"is_active\": true\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscription-plans/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscription-plans",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Plan",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzI0NTA3NzEsImV4cCI6MTc3MjQ1MTY3MSwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.qVvpQjQ8KCtKkuG4xJ3utjgB2zDHnprKEo7JdlExpAI"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscription-plans/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscription-plans",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user subscriptions",
+			"item": [
+				{
+					"name": "subscriptions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer USER_ACCESS_TOKEN"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"planId\": 3,\n  \"provider\": \"stripe\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscriptions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscriptions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "me",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInJvbGUiOiJ1c2VyIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc3MjUzMTQ1MiwiZXhwIjoxNzcyNTM4NjUyLCJhdWQiOiJjZW50cmFsLWFsZXJ0LXVzZXJzIiwiaXNzIjoiY2VudHJhbC1hbGVydC1zeXN0ZW0ifQ.u4zFInJ71gXhpBhTuTjRbJI5rrp9uCSgQ3pNaXbH6qY"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscriptions/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscriptions",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete subscriptions",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer USER_ACCESS_TOKEN"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/subscriptions/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"subscriptions",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Rain Maker",
+			"item": [
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Hitendra Pratap\",\n  \"email\": \"hitendra.suntec+2@gmail.com\",\n  \"password\": \"Password123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"hitendra.suntec@gmail.com\",\n  \"password\": \"Admin@123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "me",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjMsInJvbGUiOiJ1c2VyIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc3MjE4NjI4MywiZXhwIjoxNzcyMTg3MTgzLCJhdWQiOiJjZW50cmFsLWFsZXJ0LXVzZXJzIiwiaXNzIjoiY2VudHJhbC1hbGVydC1zeXN0ZW0ifQ.DIIDgBaihO2vbZ6RcVSjMd1Jr90Iu0SYj3XOOL46EmQ"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/me",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "iot",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6InVzZXIiLCJpYXQiOjE3NzE1MDU1NjEsImV4cCI6MTc3MTUwNjQ2MX0.3GNw_916god00KYzrnAu67DvzNoY89IgpvY3j1agzpo"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/me",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "refresh",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzcxODQ2NzU4LCJleHAiOjE3NzI0NTE1NTgsImF1ZCI6ImNlbnRyYWwtYWxlcnQtdXNlcnMiLCJpc3MiOiJjZW50cmFsLWFsZXJ0LXN5c3RlbSJ9.XETJiztXxcTX_pA59lo66Hsq_qiTE0aImloCMDWnPI0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/refresh",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"refresh"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3NzE1MDE0MDYsImV4cCI6MTc3MTUwMjMwNn0.OTdEU8YrNgSArj7gTOArGxYy6qSOtUxipFC3rSC1RJ0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout-all",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer ACCESS_TOKEN"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/logout-all",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"logout-all"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "forgot",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"test@example.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/password/forgot",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"password",
+						"forgot"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reset",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"token\": \"RESET_TOKEN\",\n  \"password\": \"NewPassword123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/password/reset",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"password",
+						"reset"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Google OAuth",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/google",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"google"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Apple OAuth",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/apple",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"apple"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "users",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJhZG1pbiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3NzE4NTA3NjgsImV4cCI6MTc3MTg1MTY2OCwiYXVkIjoiY2VudHJhbC1hbGVydC11c2VycyIsImlzcyI6ImNlbnRyYWwtYWxlcnQtc3lzdGVtIn0.fl7ifmQGdaRJwfkJ6RgT_bsXhk_8PVDamM9lVcQfrPU"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"users"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

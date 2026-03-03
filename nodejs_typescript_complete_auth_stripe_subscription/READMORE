@@ -1,0 +1,74 @@
+✅ Node 22
+
+✅ Express
+
+✅ TypeScript
+
+✅ Sequelize (MySQL)
+
+✅ JWT (Access + Refresh with rotation)
+
+✅ RBAC
+
+✅ Pagination standard
+
+✅ Validation (Zod)
+
+✅ Centralized error handling
+
+✅ Logging (Winston)
+
+✅ Rate limiting
+
+✅ Helmet
+
+✅ Clean architecture
+
+✅ Microservice-ready structure
+
+
+Install All Dependencies
+npm install
+
+
+npm install bcrypt compression cors dotenv express express-rate-limit helmet jsonwebtoken mysql2 sequelize uuid winston zod passport passport-google-oauth20 passport-apple
+
+npm install -D typescript ts-node-dev @types/node @types/express @types/bcrypt @types/jsonwebtoken @types/passport @types/passport-google-oauth20
+
+
+
+# for get path
+
+find . -type f \
+-not -path "./node_modules/*" \
+-not -path "./.git/*" \
+| sort > files.txt
+
+#for google oauth
+npm install passport-google-oauth20
+npm install --save-dev @types/passport-google-oauth20
+
+# test google oauth 
+http://localhost:5000/api/v1/auth/google
+
+#Redirect to Frontend
+res.redirect(
+  `http://localhost:3000/oauth-success?access=${accessToken}&refresh=${refreshToken}`
+);
+
+
+
+
+#for apple oauth
+npm install passport-apple
+npm install --save-dev @types/passport-apple
+
+
+
+#Stripe Pryment Gateway
+npm install stripe
+npm install --save-dev @types/stripe
+
+
+
+
